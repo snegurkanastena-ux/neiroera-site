@@ -13,21 +13,19 @@ const offerText = {
     sites: { title: "Сайты", summary: "Лендинги и многостраничные сайты.", topic: "Обсудить разработку сайта" },
     automation: { title: "Автоматизация", summary: "Боты, ИИ-агенты и Android-приложения.", topic: "Обсудить автоматизацию" },
     content: { title: "Разбор", summary: "Консультация с рекомендациями и планом действий.", topic: "Записаться на разбор" },
-    training: { title: "Обучение нейросетям", summary: "Три варианта обучения.", topic: "Узнать об обучении нейросетям" },
     creative: { title: "Реклама и творчество", summary: "Рекламные ролики, видео и песни на заказ.", topic: "Обсудить рекламу или творческий проект" }
   },
   en: {
     sites: { title: "Websites", summary: "Landing pages and multi-page websites.", topic: "Discuss a website project" },
     automation: { title: "Automation", summary: "Bots, AI agents and Android apps.", topic: "Discuss automation" },
     content: { title: "Consultation", summary: "Review your challenge and get clear recommendations on next steps.", topic: "Book a consultation" },
-    training: { title: "AI training", summary: "Three training options.", topic: "Ask about AI training" },
     creative: { title: "Advertising and creative", summary: "Commercials, videos and custom songs.", topic: "Discuss an advertising or creative project" }
   }
 };
 
 const contactText = {
-  ru: { choose: "Выбрать", email: "Почта", call: "Позвонить", quote: "По задаче", examples: "Примеры сайтов", cases: "Кейсы автоматизации", plans: "Тарифы обучения", video: "Примеры видео", music: "MELANØ" },
-  en: { choose: "Select", email: "Email", call: "Call", quote: "Project quote", examples: "Website examples", cases: "Automation case studies", plans: "Training plans", video: "Video examples", music: "MELANØ" }
+  ru: { choose: "Выбрать", email: "Почта", call: "Позвонить", quote: "По задаче", examples: "Примеры сайтов", cases: "Кейсы автоматизации", video: "Примеры видео", music: "MELANØ" },
+  en: { choose: "Select", email: "Email", call: "Call", quote: "Project quote", examples: "Website examples", cases: "Automation case studies", video: "Video examples", music: "MELANØ" }
 };
 
 const choiceClass = "inline-flex min-h-11 items-center justify-center rounded-lg border border-border/25 px-3 py-2 text-center text-sm font-semibold leading-snug text-text hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent";
@@ -45,7 +43,6 @@ export function ServiceOfferGrid() {
   const destinations: Record<string, { href: string; label: string }[]> = {
     sites: [{ href: `${portfolioUrl}?utm_source=neiroera&utm_medium=referral&utm_campaign=services&utm_content=sites`, label: labels.examples }],
     automation: [{ href: `${portfolioUrl}?utm_source=neiroera&utm_medium=referral&utm_campaign=services&utm_content=automation`, label: labels.cases }],
-    training: [{ href: "#education", label: labels.plans }],
     creative: [
       { href: siteLinks.portfolioTelegramVideo, label: labels.video },
       { href: siteLinks.melanoMusic, label: labels.music }
@@ -53,7 +50,7 @@ export function ServiceOfferGrid() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map((card) => {
         const copy = offerText[lang][card.id as keyof typeof offerText.ru];
         const isOpen = selectedId === card.id;

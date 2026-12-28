@@ -16,7 +16,6 @@ import { ServiceCalculator } from "./ServiceCalculator";
 import { ServiceOfferGrid } from "./ServiceOfferGrid";
 import { ElectricBorder } from "./ElectricBorder";
 import { TextType } from "./TextType";
-import { EducationTariffDetailModal } from "./EducationTariffDetailModal";
 import { LeadForm } from "./LeadForm";
 import { SocialContactCard } from "./SocialContactCard";
 import { Button } from "./ui/Button";
@@ -325,16 +324,6 @@ export function HomePageContent() {
   const toggleAboutPanel = useCallback((id: AboutPanelId) => {
     setAboutPanel((prev) => (prev === id ? null : id));
   }, []);
-  const [educationTariffId, setEducationTariffId] = useState<string | null>(null);
-  const educationTariffForModal = useMemo(
-    () => messages.educationSection.tariffs.find((x) => x.id === educationTariffId) ?? null,
-    [messages.educationSection.tariffs, educationTariffId]
-  );
-  const openEducationTariff = useCallback((id: string) => setEducationTariffId(id), []);
-  const requestQuoteFromEducationTariff = useCallback(() => {
-    setEducationTariffId(null);
-    setLeadFormOpen(true);
-  }, []);
 
   const heroList = {
     hidden: {},
@@ -523,42 +512,6 @@ export function HomePageContent() {
           {messages.calculatorSection.intro}
         </p>
         <ServiceCalculator onOpenLeadForm={openLeadForm} />
-      </section>
-
-      {/* ОБУЧЕНИЕ */}
-      <section id="education" className="mt-14 scroll-mt-20 sm:mt-20 sm:scroll-mt-24 md:mt-24">
-        <SectionTitle kickerKey="educationSection.kicker" titleKey="educationSection.title" />
-        <p className="mb-8 max-w-2xl text-base leading-relaxed text-text/85">{messages.educationSection.lead}</p>
-        <p className="mb-8 text-sm font-medium text-text/70">{messages.educationSection.bonuses}</p>
-        <div className="grid gap-4 md:grid-cols-3">
-          {messages.educationSection.tariffs.map((tariff) => (
-            <Reveal key={tariff.id}>
-              <div
-                className={`ne-card-hover flex h-full flex-col p-5 sm:p-6 ${
-                  tariff.featured ? "border-accent/45 bg-accent/[0.08] ring-1 ring-accent/25" : ""
-                }`}
-              >
-                <div className="ne-card-hover__inner flex h-full flex-col">
-                <div className="text-xs font-bold uppercase tracking-widest text-text/55">{tariff.name}</div>
-                <div className="mt-3 text-3xl font-black tracking-tight text-text sm:text-4xl">{tariff.price}</div>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-text/75">{tariff.blurb}</p>
-                <div className="mt-6 flex flex-col gap-2">
-                  <Button
-                    variant="primary"
-                    className="min-h-[46px] w-full text-base"
-                    onClick={() => openEducationTariff(tariff.id)}
-                  >
-                    {messages.educationSection.ctaChoose}
-                  </Button>
-                  <Button variant="ghost" className="min-h-[44px] w-full text-base" onClick={openLeadForm}>
-                    {messages.educationSection.ctaRequest}
-                  </Button>
-                </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       {/* ABOUT */}
@@ -1250,15 +1203,6 @@ export function HomePageContent() {
 
       <div className="h-10" />
 
-      <EducationTariffDetailModal
-        open={educationTariffForModal !== null}
-        onClose={() => setEducationTariffId(null)}
-        onRequestQuote={requestQuoteFromEducationTariff}
-        tariff={educationTariffForModal}
-        bonusesBlockTitle={messages.educationSection.bonusesBlockTitle}
-        bonusesBlockBody={messages.educationSection.bonusesBlockBody}
-        ctaRequest={messages.educationSection.ctaRequest}
-      />
       <LeadForm open={leadFormOpen} onClose={() => setLeadFormOpen(false)} />
     </div>
   );

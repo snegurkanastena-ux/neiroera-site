@@ -52,12 +52,6 @@ export const services: Service[] = [
     bullets: ["рубрикатор", "шаблоны", "контент-цикл"],
     accent: "accent2"
   },
-  {
-    title: "Обучение нейросетям",
-    description: "Обучаю так, чтобы вы начали применять ИИ уже в ближайшие дни.",
-    bullets: ["практика на ваших задачах", "быстрые сценарии", "пакеты промптов"],
-    accent: "warm"
-  }
 ];
 
 export const caseStudies: CaseStudy[] = [

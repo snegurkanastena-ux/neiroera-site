@@ -105,28 +105,6 @@ export type Messages = {
     /** Плейсхолдер {amount} — сумма минимальных ориентиров по выбранным позициям */
     estimateFrom: string;
   };
-  educationSection: {
-    kicker: string;
-    title: string;
-    lead: string;
-    bonuses: string;
-    /** Общий блок бонусов в модалке «описание тарифа» */
-    bonusesBlockTitle: string;
-    bonusesBlockBody: string;
-    tariffs: {
-      id: string;
-      name: string;
-      price: string;
-      blurb: string;
-      featured?: boolean;
-      /** Заголовок в модалке (с подзаголовком-обещанием) */
-      detailTitle: string;
-      /** Текст с переносами (\n) */
-      detailBody: string;
-    }[];
-    ctaChoose: string;
-    ctaRequest: string;
-  };
   /** Модалка заявки (POST /api/send-order) */
   contactChoice: {
     title: string;
@@ -386,11 +364,6 @@ export const messagesByLang: Record<Lang, Messages> = {
         desc: "Telegram-боты, ассистенты и цепочки ответов под ваши задачи.",
         action: "В калькулятор"
       },
-      training: {
-        title: "Обучение с нуля",
-        desc: "Спокойный вход в нейросети: от первых промптов до ежедневной практики.",
-        action: "В калькулятор"
-      },
       aiConsulting: {
         title: "Консультации по внедрению ИИ",
         desc: "Разбор процессов, приоритетов и дорожной карты без лишней теории.",
@@ -445,16 +418,6 @@ export const messagesByLang: Record<Lang, Messages> = {
           details: [{ name: "Консультация / разбор", price: "5 000 ₽" }]
         },
         {
-          id: "training",
-          emoji: "🎓",
-          title: "Обучение",
-          priceLine: "от 10 000 ₽",
-          details: [
-            { name: "Старт / практика", price: "от 10 000 ₽" },
-            { name: "Индивидуально", price: "заявка" }
-          ]
-        },
-        {
           id: "creative",
           emoji: "🎬",
           title: "Творчество",
@@ -480,71 +443,6 @@ export const messagesByLang: Record<Lang, Messages> = {
       creative: "портфолио",
       emptyHint: "Отметьте, что входит в систему",
       estimateFrom: "Ориентир: от {amount} ₽"
-    },
-    educationSection: {
-      kicker: "Обучение",
-      title: "Нейросети под ваши задачи",
-      lead: "Спокойный вход в практику: от первых шагов до устойчивого результата.",
-      bonuses: "Материалы, шаблоны и разбор ваших кейсов в формате тарифа.",
-      bonusesBlockTitle: "🎁 БОНУСЫ",
-      bonusesBlockBody:
-        "🎁 «10 универсальных промптов для жизни и бизнеса»\n🎁 чек-лист «Как писать точные запросы»\n🎁 таблица «Где ChatGPT реально экономит деньги»",
-      tariffs: [
-        {
-          id: "start",
-          name: "START",
-          price: "от 10 000 ₽",
-          blurb: "База и первые результаты",
-          detailTitle: "START — «смотрю и внедряю»",
-          detailBody: `Для тех, кто хочет спокойно пройти курс в своём темпе.
-
-Что внутри:
-🎥 5 уроков в записи (по ~60 минут)
-📘 шаблоны, чек-листы, гайды
-🎁 бонусы курса
-⏳ доступ 1 месяц
-
-Без ДЗ и без проверки — просто берёшь и делаешь.`
-        },
-        {
-          id: "practice",
-          name: "PRACTICE",
-          price: "от 25 000 ₽",
-          blurb: "Практика и закрепление",
-          featured: true,
-          detailTitle: "PRACTICE — «С куратором и домашками» ⭐️",
-          detailBody: `Самый частый выбор: важно не «посмотреть», а внедрить и получить результат.
-
-Что внутри:
-всё из пакета START +
-🧩 домашние задания после каждого урока
-👩‍🏫 проверка ДЗ куратором
-💬 закрытый чат участников
-⏳ доступ 3 месяца
-
-Этот вариант для тех, кто не хочет сорваться — вас ведут и дают обратную связь.`
-        },
-        {
-          id: "vip",
-          name: "VIP",
-          price: "от 80 000 ₽",
-          blurb: "Индивидуально и глубоко",
-          detailTitle: "VIP — «Наставничество + Zoom + визуал»",
-          detailBody: `Для тех, кому нужен максимум, глубина и личная поддержка.
-
-Что внутри:
-всё из пакета PRACTICE +
-📹 2 Zoom-встречи (внедрение + разбор задач)
-🎨 доп. уроки по визуалу: нейрокартинки, баннеры, оформление
-🧠 разбор вашего кейса / аккаунта / задач
-📜 именной сертификат от «НейроЭры»
-⏳ доступ 6 месяцев
-
-VIP — когда вы выходите с курса уже с навыком и внедрением, а не с ощущением «попробовала».`
-        }
-      ],
-      ctaChoose: "Выбрать тариф",
-      ctaRequest: "Оставить заявку"
     },
     contactChoice: {
       title: "Заявка с сайта",
@@ -596,7 +494,7 @@ VIP — когда вы выходите с курса уже с навыком 
       qtyLabels: {
         projects: "Проекты / пакеты",
         units: "Единицы (ролики, посты и т.п.)",
-        sessions: "Сессии / занятия"
+        sessions: "Консультации"
       }
     },
     audience: {
@@ -1011,11 +909,6 @@ VIP — когда вы выходите с курса уже с навыком 
         desc: "Telegram bots, assistants, and guided conversation flows.",
         action: "Add to estimator"
       },
-      training: {
-        title: "Training from scratch",
-        desc: "A calm on-ramp to neural networks—from first prompts to daily practice.",
-        action: "Add to estimator"
-      },
       aiConsulting: {
         title: "AI implementation consulting",
         desc: "Process review, priorities, and a roadmap without buzzword noise.",
@@ -1070,16 +963,6 @@ VIP — когда вы выходите с курса уже с навыком 
           details: [{ name: "Consultation / diagnostic", price: "5,000 ₽" }]
         },
         {
-          id: "training",
-          emoji: "🎓",
-          title: "Training",
-          priceLine: "from 10,000 ₽",
-          details: [
-            { name: "Start / practice", price: "from 10,000 ₽" },
-            { name: "1:1", price: "on request" }
-          ]
-        },
-        {
           id: "creative",
           emoji: "🎬",
           title: "Creative",
@@ -1105,71 +988,6 @@ VIP — когда вы выходите с курса уже с навыком 
       creative: "portfolio",
       emptyHint: "Select what goes into the system",
       estimateFrom: "Ballpark: from {amount} ₽"
-    },
-    educationSection: {
-      kicker: "Training",
-      title: "Neural networks for your real tasks",
-      lead: "A calm on-ramp: from first steps to steady outcomes.",
-      bonuses: "Templates, materials, and case reviews tailored to your tier.",
-      bonusesBlockTitle: "🎁 Bonuses (all tiers)",
-      bonusesBlockBody:
-        "🎁 10 universal prompts for life and business\n🎁 Checklist: how to write precise requests\n🎁 Table: where ChatGPT really saves money",
-      tariffs: [
-        {
-          id: "start",
-          name: "START",
-          price: "from 10,000 ₽",
-          blurb: "Foundations and first wins",
-          detailTitle: "START — “I watch and implement”",
-          detailBody: `For those who want to go through the course calmly at their own pace.
-
-What’s inside:
-🎥 5 recorded lessons (~60 min each)
-📘 templates, checklists, guides
-🎁 course bonuses
-⏳ 1 month access
-
-No homework or reviews — you take it and do it.`
-        },
-        {
-          id: "practice",
-          name: "PRACTICE",
-          price: "from 25,000 ₽",
-          blurb: "Practice and momentum",
-          featured: true,
-          detailTitle: "PRACTICE — “With a curator and homework” ⭐️",
-          detailBody: `Our most popular option: the goal is not to “watch” but to implement and get a result.
-
-What’s inside:
-everything in START +
-🧩 homework after every lesson
-👩‍🏫 reviews from the curator
-💬 private participants’ chat
-⏳ 3 months access
-
-You’re less likely to drop off — you’re guided and get feedback.`
-        },
-        {
-          id: "vip",
-          name: "VIP",
-          price: "from 80,000 ₽",
-          blurb: "1:1 and deep work",
-          detailTitle: "VIP — “Mentoring + Zoom + visuals”",
-          detailBody: `For those who want maximum depth and personal support.
-
-What’s inside:
-everything in PRACTICE +
-📹 2 Zoom calls (implementation + task review)
-🎨 extra lessons on visuals: AI images, banners, layout
-🧠 review of your case / account / tasks
-📜 personalized certificate from NeiroEra
-⏳ 6 months access
-
-VIP is when you leave with skills in use — not just “I tried it once.”`
-        }
-      ],
-      ctaChoose: "Choose a tier",
-      ctaRequest: "Request a quote"
     },
     contactChoice: {
       title: "Website request",
@@ -1221,7 +1039,7 @@ VIP is when you leave with skills in use — not just “I tried it once.”`
       qtyLabels: {
         projects: "Projects / packages",
         units: "Units (videos, posts, etc.)",
-        sessions: "Sessions / lessons"
+        sessions: "Consultations"
       }
     },
     audience: {

@@ -14,7 +14,6 @@ export const SERVICE_IDS = [
   "songs",
   "automation",
   "bots",
-  "training",
   "aiConsulting",
   "branding",
   "custom"
@@ -32,7 +31,6 @@ export const SERVICE_PRICES: Record<ServiceId, number> = {
   songs: 7000,
   automation: 20000,
   bots: 20000,
-  training: 18000,
   aiConsulting: 5000,
   branding: 10000,
   custom: 5000
@@ -50,7 +48,7 @@ export type CalculatorRowConfig = {
 
 function qtyKindForService(id: ServiceId): QtyLabelKind {
   if (["content", "neurovideo", "neurophoto", "songs"].includes(id)) return "units";
-  if (["aiConsulting", "training"].includes(id)) return "sessions";
+  if (id === "aiConsulting") return "sessions";
   return "projects";
 }
 
