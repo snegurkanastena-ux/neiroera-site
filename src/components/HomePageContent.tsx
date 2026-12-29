@@ -1037,17 +1037,6 @@ export function HomePageContent() {
                 href={siteLinks.vkPage}
               />
             </Reveal>
-            <Reveal delayMs={160}>
-              <SocialContactCard
-                brand="instagram"
-                title={t("socials.instagramTitle")}
-                subtitle={t("socials.instagramSubtitle")}
-                description={t("socials.instagramText")}
-                cta={t("socials.instagramCta")}
-                href={siteLinks.instagram}
-                legalNote={t("socials.instagramLegal")}
-              />
-            </Reveal>
             <Reveal delayMs={200}>
               <SocialContactCard
                 brand="melano"

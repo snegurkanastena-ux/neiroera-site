@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { VkLogoIcon } from "./icons/VkLogoIcon";
 
-export type SocialContactBrand = "telegram" | "vk" | "max" | "instagram" | "email" | "melano" | "bot" | "portfolio";
+export type SocialContactBrand = "telegram" | "vk" | "max" | "email" | "melano" | "bot" | "portfolio";
 
 type SocialContactCardProps = {
   brand: SocialContactBrand;
@@ -14,7 +14,6 @@ type SocialContactCardProps = {
   href: string;
   /** Для ссылки mailto: без target _blank */
   isMailto?: boolean;
-  legalNote?: string;
   /** Сильная белая обводка (важные контакты) */
   emphasized?: boolean;
 };
@@ -52,7 +51,6 @@ function ctaClass(brand: SocialContactBrand): string {
     bot: "shadow-[0_0_32px_rgba(42,170,230,0.45)]",
     vk: "shadow-[0_0_32px_rgba(0,119,255,0.5)]",
     max: "shadow-[0_0_36px_rgba(34,211,238,0.4)]",
-    instagram: "shadow-[0_0_36px_rgba(236,72,153,0.35)]",
     email: "shadow-[0_0_28px_rgba(100,116,139,0.4)]",
     melano: "shadow-[0_0_32px_rgba(255,176,74,0.45)]",
     portfolio: "shadow-[0_0_34px_rgba(99,102,241,0.45)]"
@@ -62,7 +60,6 @@ function ctaClass(brand: SocialContactBrand): string {
     bot: "bg-gradient-to-br from-[#2AABEE] via-[#229ED9] to-[#1d8cc8]",
     vk: "bg-gradient-to-br from-[#2787F5] via-[#0077FF] to-[#0066dd]",
     max: "bg-gradient-to-br from-[#22d3ee] from-10% via-[#6366f1] to-[#a855f7]",
-    instagram: "bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af]",
     email: "bg-gradient-to-br from-slate-500 to-slate-700",
     melano: "bg-gradient-to-br from-amber-400/95 via-orange-400/95 to-rose-500/90 text-slate-950",
     portfolio: "bg-gradient-to-br from-indigo-500 via-violet-600 to-purple-600"
@@ -84,13 +81,6 @@ function CtaIcon({ brand }: { brand: SocialContactBrand }) {
       </svg>
     );
   if (brand === "max") return <MaxGlyphIcon className="h-[18px] w-[18px] shrink-0" />;
-  if (brand === "instagram")
-    return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="shrink-0" aria-hidden>
-        <rect x="6" y="6" width="12" height="12" rx="3" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="12" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.6" />
-      </svg>
-    );
   if (brand === "email")
     return (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="shrink-0" aria-hidden>
@@ -125,7 +115,6 @@ export function SocialContactCard({
   cta,
   href,
   isMailto,
-  legalNote,
   emphasized
 }: SocialContactCardProps) {
   const ctaTextClass = brand === "melano" ? "text-slate-950" : "text-white";
@@ -143,7 +132,6 @@ export function SocialContactCard({
           <div className="font-display mt-1 text-base font-bold leading-snug text-text sm:text-lg">{subtitle}</div>
           <p className="mt-2 text-sm leading-relaxed text-text/75">{description}</p>
         </div>
-        {legalNote ? <p className="mt-3 text-xs leading-relaxed text-text/60">{legalNote}</p> : null}
         <div className="min-h-4 flex-1" aria-hidden />
         <div className="pt-4">
           <MotionA

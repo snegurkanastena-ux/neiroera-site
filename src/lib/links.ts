@@ -30,8 +30,6 @@ export const siteLinks = {
   portfolioVibecoding: "https://anastasia-portfolio-five.vercel.app/",
   /** Email */
   email: "mailto:neuroera@yandex.com",
-  /** Instagram (сохранён из прежней версии сайта) */
-  instagram: "https://www.instagram.com/snegurka_nastena/",
   /** MelanoMusic — музыкальный проект */
   melanoMusic: "https://melanomusic.ru/",
   referrals: {

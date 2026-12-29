@@ -65,16 +65,6 @@ export default function ContactsPage() {
               Открыть канал в MAX
             </a>
           </Row>
-          <Row label="Instagram">
-            <div className="space-y-2">
-              <a href={siteLinks.instagram} className={linkClass} target="_blank" rel="noopener noreferrer">
-                https://www.instagram.com/snegurka_nastena/
-              </a>
-              <p className="text-xs leading-relaxed text-text/65">
-                Instagram принадлежит Meta Platforms Inc., деятельность которой ограничена на территории РФ.
-              </p>
-            </div>
-          </Row>
         </dl>
       </Reveal>
 
