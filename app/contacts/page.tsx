@@ -5,8 +5,8 @@ import { Reveal } from "../../src/components/Reveal";
 import { siteLinks } from "../../src/lib/links";
 
 export const metadata: Metadata = {
-  title: "Контакты — NeuroEra",
-  description: "Контакты NeuroEra: Анастасия Мельникова, самозанятая, способы связи."
+  title: "Контакты — Анастасия Мельникова",
+  description: "Как связаться с Анастасией Мельниковой. Телефон, почта и социальные сети."
 };
 
 const linkClass =
@@ -34,7 +34,6 @@ export default function ContactsPage() {
       <Reveal delayMs={60}>
         <dl className="mt-10 max-w-2xl rounded-2xl border border-border/14 bg-bg/[0.15] px-5 py-2 sm:px-8 sm:py-4">
           <Row label="Имя">Мельникова Анастасия Викторовна</Row>
-          <Row label="Бренд">НейроЭра</Row>
           <Row label="Телефон">
             <a href="tel:+79922080300" className={linkClass}>
               +7 992 208-03-00
@@ -42,7 +41,7 @@ export default function ContactsPage() {
           </Row>
           <Row label="Email">
             <a href="mailto:neuroera@yandex.com" className={linkClass}>
-              neuroera@yandex.com
+              Написать на почту
             </a>
           </Row>
           
@@ -53,17 +52,17 @@ export default function ContactsPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              @Neuroeracall_bot
+              Написать в Telegram
             </a>
           </Row>
           <Row label="VK">
             <a href={siteLinks.vkPage} className={linkClass} target="_blank" rel="noopener noreferrer">
-              https://vk.com/neuroera_melnikova
+              Открыть страницу ВКонтакте
             </a>
           </Row>
           <Row label="MAX">
             <a href={siteLinks.maxChannel} className={linkClass} target="_blank" rel="noopener noreferrer">
-              Канал «НейроЭра»
+              Открыть канал в MAX
             </a>
           </Row>
           <Row label="Instagram">

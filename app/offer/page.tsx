@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Button } from "../../src/components/ui/Button";
 import { Reveal } from "../../src/components/Reveal";
+import { siteLinks } from "../../src/lib/links";
 
 export const metadata: Metadata = {
-  title: "Публичная оферта — NeuroEra",
-  description: "Публичная оферта на оказание услуг NeuroEra (Анастасия Мельникова)."
+  title: "Публичная оферта — Анастасия Мельникова",
+  description: "Публичная оферта на оказание услуг Анастасией Мельниковой."
 };
 
 export default function OfferPage() {
@@ -150,7 +151,8 @@ export default function OfferPage() {
                 <span className="font-mono text-xs sm:text-sm">591111416790</span>
               </li>
               <li>
-              <span className="font-semibold text-text">Email:</span> neuroera@yandex.com
+              <span className="font-semibold text-text">Email:</span>{" "}
+              <a href={siteLinks.email} className="text-accent underline underline-offset-4">Написать исполнителю</a>
               </li>
             </ul>
           </section>

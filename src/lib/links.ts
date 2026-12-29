@@ -4,7 +4,7 @@
  */
 
 export const siteLinks = {
-  /** Telegram-канал «НейроЭра» */
+  /** Telegram-канал */
   telegramChannel: "https://t.me/neiroeraMelnikova",
   /** Telegram-бот для связи */
   telegramBot: "https://t.me/Neuroeracall_bot",

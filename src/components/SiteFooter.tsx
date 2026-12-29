@@ -54,8 +54,7 @@ export function SiteFooter() {
       <Container className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="font-display text-lg font-bold tracking-tight">{t("footer.name")}</div>
-            <div className="text-sm text-text/70">{t("footer.tag")}</div>
-            <div className="mt-2 text-xs text-text/50">© 2026 NeuroEra by Anastasia Melnikova</div>
+            <div className="mt-2 text-xs text-text/50">© 2026 {t("footer.rights")}</div>
             <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-text/60" aria-label="Юридическая информация и оплата">
               <Link href="/payment" className="transition-colors hover:text-accent">
                 {t("footer.linkPayment")}

@@ -80,9 +80,8 @@ export default function Header() {
             </span>
             <span className="font-display relative text-xs font-bold tracking-tight text-accent">AI</span>
           </span>
-          <span className="hidden sm:block">
-            <span className="block text-sm font-semibold leading-3 tracking-tight">{t("footer.tag")}</span>
-            <span className="block text-xs leading-3 text-text/65">{t("footer.name")}</span>
+          <span className="hidden text-sm font-semibold leading-tight tracking-tight sm:block">
+            {t("footer.name")}
           </span>
         </Link>
 

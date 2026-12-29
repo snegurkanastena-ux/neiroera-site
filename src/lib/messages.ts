@@ -154,7 +154,7 @@ export type Messages = {
   leadForm: Record<string, string>;
   footer: Record<string, string>;
   /** Компактный блок онлайн-оплаты на главной */
-  paymentBlock: { title: string; text: string; cta: string; promo: string };
+  paymentBlock: { title: string; text: string; cta: string };
   meta: { title: string; description: string };
   theme: { toLight: string; toDark: string; titleLight: string; titleDark: string };
 };
@@ -581,7 +581,7 @@ export const messagesByLang: Record<Lang, Messages> = {
       title: "На связи там, где вам удобнее",
       intro: "Практика и обновления в каналах. Для быстрой связи — бот и почта. Портфолио и музыка — отдельными ссылками.",
       tgChannelTitle: "Telegram-канал",
-      tgChannelSubtitle: "«НейроЭра»: внедрения, инструменты, примеры",
+      tgChannelSubtitle: "Внедрения, инструменты, примеры",
       tgChannelText: "Контент, который можно применять сразу: сценарии ИИ, разборы и свежие находки.",
       tgCta: "Открыть канал",
       tgBotTitle: "Бот для связи",
@@ -596,10 +596,11 @@ export const messagesByLang: Record<Lang, Messages> = {
       vkChannelText: "Формат канала в мессенджере VK.",
       vkChannelCta: "Открыть канал",
       maxTitle: "MAX",
-      maxSubtitle: "Канал «НейроЭра»",
+      maxSubtitle: "Канал в MAX",
       maxText: "Обновления и смыслы в мессенджере MAX — удобно на телефоне и в вебе.",
       maxCta: "Канал в MAX",
       emailTitle: "Email",
+      emailSubtitle: "Деловая переписка",
       emailText: "Для деловой переписки и материалов.",
       emailCta: "Написать на почту",
       write: "Написать",
@@ -616,7 +617,7 @@ export const messagesByLang: Record<Lang, Messages> = {
       melanoCta: "Слушать проект",
       portfolioVibeTitle: "Портфолио",
       portfolioVibeSubtitle: "Vibe Coder / AI-first",
-      portfolioVibeText: "Сайт с проектами, вайбом и ощущением от интерфейса — отдельно от направления «НейроЭра».",
+      portfolioVibeText: "Мои проекты по разработке сайтов и приложений.",
       portfolioVibeCta: "Открыть сайт"
     },
     referralSection: {
@@ -642,7 +643,7 @@ export const messagesByLang: Record<Lang, Messages> = {
       },
       sferoom: {
         title: "SFEROOM",
-        desc: "Бонус для рефералов: −10% по промокоду «НейроЭра». Скидка на подписку каждый месяц для приглашённых пользователей.",
+        desc: "Сервис для выпуска музыки на стриминговых площадках.",
         cta: "Перейти"
       },
       prodamus: {
@@ -652,7 +653,7 @@ export const messagesByLang: Record<Lang, Messages> = {
       },
       edaSibiri: {
         title: "Еда Сибири",
-        desc: "Сайт: edasibiri.ru. По промокоду НЕЙРОЭРА — скидка 5%.",
+        desc: "Сайт: edasibiri.ru.",
         cta: "Перейти"
       },
       virtualCard: {
@@ -697,7 +698,6 @@ export const messagesByLang: Record<Lang, Messages> = {
     },
     footer: {
       name: "Анастасия Мельникова",
-      tag: "НейроЭра",
       rights: "Все права защищены",
       linkPayment: "Оплата",
       linkOffer: "Оферта",
@@ -706,8 +706,7 @@ export const messagesByLang: Record<Lang, Messages> = {
     paymentBlock: {
       title: "Онлайн-оплата",
       text: "Оплатите услугу через защищенную форму",
-      cta: "Оплатить",
-      promo: "НЕЙРОЭРА2026 — скидка 10%"
+      cta: "Оплатить"
     },
     meta: {
       title: "Анастасия Мельникова — AI-креатор и AI-архитектор",
@@ -1126,7 +1125,7 @@ export const messagesByLang: Record<Lang, Messages> = {
       title: "Reach out where it fits you",
       intro: "Updates in channels. For a fast ping, use the bot or email. Portfolio and music are separate links.",
       tgChannelTitle: "Telegram channel",
-      tgChannelSubtitle: "NeuroEra: playbooks, tools, examples",
+      tgChannelSubtitle: "Playbooks, tools and examples",
       tgChannelText: "Actionable ideas you can apply immediately—AI workflows, breakdowns, fresh finds.",
       tgCta: "Open channel",
       tgBotTitle: "Contact bot",
@@ -1141,10 +1140,11 @@ export const messagesByLang: Record<Lang, Messages> = {
       vkChannelText: "Messenger-style channel inside VK.",
       vkChannelCta: "Open channel",
       maxTitle: "MAX",
-      maxSubtitle: "NeuroEra on MAX",
+      maxSubtitle: "Channel on MAX",
       maxText: "Updates in the MAX messenger—mobile and web.",
       maxCta: "Open MAX channel",
       emailTitle: "Email",
+      emailSubtitle: "Business enquiries",
       emailText: "For formal threads and materials.",
       emailCta: "Write an email",
       write: "Write",
@@ -1187,7 +1187,7 @@ export const messagesByLang: Record<Lang, Messages> = {
       },
       sferoom: {
         title: "SFEROOM",
-        desc: "Referral bonus: −10% with promo code “NeuroEra.” Monthly subscription discount for invited users.",
+        desc: "Music distribution to streaming platforms.",
         cta: "Open"
       },
       prodamus: {
@@ -1197,7 +1197,7 @@ export const messagesByLang: Record<Lang, Messages> = {
       },
       edaSibiri: {
         title: "Eda Sibiri",
-        desc: "edasibiri.ru. Promo code NEIROERA — 5% off.",
+        desc: "edasibiri.ru.",
         cta: "Open"
       },
       virtualCard: {
@@ -1242,7 +1242,6 @@ export const messagesByLang: Record<Lang, Messages> = {
     },
     footer: {
       name: "Anastasia Melnikova",
-      tag: "NeuroEra",
       rights: "All rights reserved",
       linkPayment: "Payment",
       linkOffer: "Public offer",
@@ -1251,8 +1250,7 @@ export const messagesByLang: Record<Lang, Messages> = {
     paymentBlock: {
       title: "Online payment",
       text: "Pay for services via a secure checkout form",
-      cta: "Pay now",
-      promo: "НЕЙРОЭРА2026 — 10% off"
+      cta: "Pay now"
     },
     meta: {
       title: "Anastasia Melnikova — AI creator & architect",

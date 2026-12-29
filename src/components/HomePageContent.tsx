@@ -1073,7 +1073,7 @@ export function HomePageContent() {
               <SocialContactCard
                 brand="email"
                 title={t("socials.emailTitle")}
-                subtitle="neuroera@yandex.com"
+                subtitle={t("socials.emailSubtitle")}
                 description={t("socials.emailText")}
                 cta={t("socials.emailCta")}
                 href={siteLinks.email}
@@ -1184,7 +1184,6 @@ export function HomePageContent() {
               {messages.paymentBlock.title}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text/80 sm:text-base">{messages.paymentBlock.text}</p>
-            <p className="mt-3 text-sm font-medium text-accent/95">{messages.paymentBlock.promo}</p>
             <div className="mt-5">
               <Button
                 href="https://neuroera.payform.ru"

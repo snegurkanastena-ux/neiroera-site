@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     });
 
     await transporter.sendMail({
-      from: `"NeuroEra" <${process.env.SMTP_USER}>`,
+      from: `"Анастасия Мельникова" <${process.env.SMTP_USER}>`,
       to: process.env.LEADS_EMAIL_TO,
       subject: "Новая заявка с сайта",
       text: `
