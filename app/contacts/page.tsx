@@ -57,7 +57,7 @@ export default function ContactsPage() {
           </Row>
           <Row label="VK">
             <a href={siteLinks.vkPage} className={linkClass} target="_blank" rel="noopener noreferrer">
-              Открыть страницу ВКонтакте
+              Открыть группу ВКонтакте
             </a>
           </Row>
           <Row label="MAX">

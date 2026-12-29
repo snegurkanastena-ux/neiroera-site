@@ -20,8 +20,8 @@ export const siteLinks = {
   musicVk: "https://vk.ru/artist/anastasiamelnikova_mtu4ode1mjiyoa",
   /** Яндекс.Музыка (артист) */
   musicYandex: "https://music.yandex.ru/artist/9096774?ref_id=68155A05-5966-4C17-8D89-A956114AE282&utm_medium=copy_link",
-  /** Страница VK */
-  vkPage: "https://vk.com/neuroera_melnikova",
+  /** Группа VK */
+  vkPage: "https://vk.ru/melnikova_sites",
   /** VK канал (мессенджер) */
   vkChannel: "https://vk.com/im/channels/-234461837",
   /** Канал в мессенджере MAX */
