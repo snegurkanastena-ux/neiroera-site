@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { notifyTelegram } from "../../../src/lib/notifyTelegram";
 
 export const runtime = "nodejs";
 
@@ -35,22 +36,9 @@ ${message}
       `,
     });
 
-    // ===== TELEGRAM =====
-    try {
-      await fetch(
-        `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: process.env.TELEGRAM_CHAT_ID,
-            text: `Новая заявка:\n\nИмя: ${name}\nКонтакт: ${contact}\n\n${message}`,
-          }),
-        }
-      );
-    } catch (e) {
-      console.log("Telegram error:", e);
-    }
+    await notifyTelegram(
+      `Новая заявка с сайта «Анастасия Мельникова»\n\nИмя: ${name}\nКонтакт: ${contact}\n\n${message}`
+    );
 
     return NextResponse.json({ ok: true });
   } catch (e) {

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { siteUrl, sitePreview } from "../src/lib/siteUrl";
+import { siteLinks } from "../src/lib/links";
 import Script from "next/script";
 import { Onest, Unbounded } from "next/font/google";
 import "./globals.css";
@@ -23,10 +25,30 @@ const fontBody = Onest({
 
 const yandexMetrikaId = 111188666;
 
+const title = "Анастасия Мельникова — AI-креатор и AI-архитектор";
+const description = "Системы роста на базе ИИ: сайт, контент, автоматизация и инструменты — в одном контуре с измеримым результатом";
+
 export const metadata: Metadata = {
-  title: "Анастасия Мельникова — AI-креатор и AI-архитектор",
-  description:
-    "Системы роста на базе ИИ: сайт, контент, автоматизация и инструменты — в одном контуре с измеримым результатом"
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: "Анастасия Мельникова",
+    title,
+    description,
+    url: "./",
+    images: [{ url: sitePreview, alt: "Анастасия Мельникова" }],
+  },
+};
+
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Анастасия Мельникова",
+  url: siteUrl + "/",
+  sameAs: [siteLinks.telegramChannel, siteLinks.vkPage, siteLinks.maxChannel],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -51,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <img src={`https://mc.yandex.ru/watch/${yandexMetrikaId}`} style={{ position: "absolute", left: "-9999px" }} alt="" />
           </div>
         </noscript>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
         <Providers>
           <div className="relative min-h-screen overflow-x-hidden">
             {/* Фоновые градиенты (не перехватывают клики) */}
