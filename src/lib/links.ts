@@ -7,7 +7,7 @@ export const siteLinks = {
   /** Telegram-канал */
   telegramChannel: "https://t.me/melnikova_sites",
   /** Telegram-бот для связи */
-  telegramBot: "https://t.me/Neuroeracall_bot",
+  telegramBot: "https://t.me/melnikova_sites_bot",
   /** Telegram: кейсы, видео и музыка (портфолио) */
   telegramPortfolioCases: "https://t.me/portfplio_creator_Melnikova",
   /** Портфолио в Telegram: нейрофото (пост) */
