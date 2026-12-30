@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Button } from "../../src/components/ui/Button";
 import { Reveal } from "../../src/components/Reveal";
 
-const PAYFORM_URL = "https://neuroera.payform.ru";
+const PAYFORM_URL = "https://melnikova-sites.payform.ru/";
 
 export const metadata: Metadata = {
   title: "Оплата — Анастасия Мельникова",
