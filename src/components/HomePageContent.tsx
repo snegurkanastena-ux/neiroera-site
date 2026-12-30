@@ -1175,7 +1175,7 @@ export function HomePageContent() {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text/80 sm:text-base">{messages.paymentBlock.text}</p>
             <div className="mt-5">
               <Button
-                href="https://neuroera.payform.ru"
+                href="https://melnikova-sites.payform.ru/"
                 variant="primary"
                 className="min-h-[48px] px-6 text-base"
                 target="_blank"
